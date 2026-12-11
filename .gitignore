@@ -1,0 +1,147 @@
+# ==========================================
+# Wi-Fi CSI Monitoring System
+# Git Ignore Configuration
+# ==========================================
+
+# ------------------------------------------
+# 1. Credentials and Sensitive Information
+# ------------------------------------------
+.env
+.env.*
+!.env.example
+
+worker.env
+mqtt_config.h
+
+passwd
+.htpasswd
+
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+id_rsa
+id_ed25519
+.ssh/
+
+# ------------------------------------------
+# 2. ESP32 / ESP-IDF
+# ------------------------------------------
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/sdkconfig.old.*
+firmware/.clangd
+
+*.elf
+*.bin
+*.map
+*.hex
+
+# ------------------------------------------
+# 3. Python
+# ------------------------------------------
+.venv/
+.venv_backup/
+venv/
+env/
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# ------------------------------------------
+# 4. Database and Collected CSI Data
+# ------------------------------------------
+/data/
+
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+*.csv
+baseline_room*.json
+
+# ------------------------------------------
+# 5. Flutter / Dart
+# ------------------------------------------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+*.iml
+.idea/
+
+# ------------------------------------------
+# 6. IDE and Editor
+# ------------------------------------------
+.vscode/
+*.swp
+*.swo
+
+# ------------------------------------------
+# 7. Logs and Temporary Files
+# ------------------------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+
+# ------------------------------------------
+# 8. Backup Files and Archives
+# ------------------------------------------
+*_backup.py
+*_backup/
+*_pre_cloud.py
+*_pre_deploy/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# ------------------------------------------
+# 9. Operating System Files
+# ------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------------------
+# 10. Required Configuration Templates
+# ------------------------------------------
+!firmware/main/mqtt_config.example.h
+!firmware/main/ca.crt
+!firmware/sdkconfig.defaults
+!firmware/dependencies.lock
+!deploy/systemd/worker.env.example
+!deploy/mosquitto/acl.example
+!deploy/nginx/csi-app.conf.example
+
+# ------------------------------------------
+# 11. Required Machine Learning Files
+# ------------------------------------------
+!csi_handoff/csi_model.pkl
+!csi_handoff/baseline.json

@@ -1,0 +1,28 @@
+[Unit]
+Description=CSI MQTT Worker Service
+After=network-online.target mosquitto.service
+Wants=network-online.target
+Requires=mosquitto.service
+
+[Service]
+Type=simple
+User=azureuser
+Group=azureuser
+WorkingDirectory=/home/azureuser/CSI_project
+
+EnvironmentFile=/etc/csi/worker.env
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/home/azureuser/CSI_project/.venv/bin/python -u /home/azureuser/CSI_project/server/mqtt_client.py
+
+Restart=on-failure
+RestartSec=5
+
+KillSignal=SIGINT
+TimeoutStopSec=30
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

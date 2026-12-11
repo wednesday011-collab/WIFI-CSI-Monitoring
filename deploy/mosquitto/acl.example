@@ -1,0 +1,5 @@
+user csi_device
+topic write home/room001/device001/csi
+
+user csi_user
+topic read home/room001/device001/csi
